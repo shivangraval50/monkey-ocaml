@@ -1,0 +1,15 @@
+; Build the browser bridge to JavaScript with:
+;   dune build web_bridge/monkey_js.bc.js --profile release
+; then copy _build/default/web_bridge/monkey_js.bc.js into the website.
+;
+; This target is intentionally separate from the main build so that the core
+; library and CLI do not depend on js_of_ocaml. If you do not have the
+; js_of_ocaml toolchain installed (opam install js_of_ocaml js_of_ocaml-ppx),
+; simply do not build this directory; the rest of the project is unaffected.
+
+(executable
+ (name monkey_js)
+ (modes js)
+ (libraries monkey js_of_ocaml)
+ (preprocess
+  (pps js_of_ocaml-ppx)))

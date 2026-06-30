@@ -1,0 +1,9 @@
+_build/
+*.install
+*.merlin
+.merlin
+*.bc.js
+_opam/
+*.coverage
+bisect*.out
+apply_fixes.sh
